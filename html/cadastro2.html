@@ -1,0 +1,55 @@
+  <!DOCTYPE html>
+  <html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="../css/cadastro.css" />
+    <title>Cadastro Empregador</title>
+  </head>
+  <body>
+    <div class="container" id="container">
+        
+      <!-- FORMULÁRIO -->
+      <div class="form-container sign-in">
+        <form id="formCadastro" action="../php/cadastrar_usuario_pj.php" method="POST">
+          <h1>Cadastre-se</h1>
+          <span>Insira suas informações</span>
+
+          <!-- Dados da Pessoa Jurídica -->
+          <input type="text" name="razao_social" placeholder="Razão Social" required />
+          <input type="text" name="nome_fantasia" placeholder="Nome Fantasia" required />
+          <input type="text" name="cnpj" id="cnpj" placeholder="CNPJ (00.000.000/0000-01)" maxlength="18" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="password" name="senha" placeholder="Senha" required />
+
+          <button type="submit">Cadastrar</button>
+        </form>
+      </div>
+
+      <!-- PAINEL LATERAL -->
+      <div class="toggle-container">
+        <div class="toggle">
+          <div class="toggle-panel toggle-left">
+            <h1>Bem-vindo de volta!</h1>
+            <p>Insira seus dados para usar todos os recursos do site</p>
+            <button class="hidden" id="login">Entrar</button>
+          </div>
+
+          <div class="toggle-panel toggle-right">
+            <img src="../images/menino1.png" alt="menino" class="menina-icon" />
+            <a href="login.html">
+              <img src="../images/arrow-left.png" alt="Voltar" class="Voltar-icon" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- Fim da container -->
+
+    
+
+    <script src="../js/script.js"></script>
+  </body>
+  </html>

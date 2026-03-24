@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon">
+  <title>Cafevagas</title>
+
+  <!--Fontes-->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&display=swap" rel="stylesheet">
+
+  <!--BootStrap and css-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!--Scripts bootstrap and jquery-->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!--Font awesome-->
+  <script src="https://kit.fontawesome.com/5cb7311230.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* ====== CONTAINER PRINCIPAL ====== */
+    .formAnuncio-container {
+      background: #fff;
+      width: 95%;
+      max-width: 750px;
+      margin: 0px auto;
+      padding: 35px 45px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      animation: slideIn 0.6s ease;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    }
+
+    /* ====== ANIMAÇÃO ====== */
+    @keyframes slideIn {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ====== TÍTULOS ====== */
+    .formAnuncio-container h1 {
+      text-align: center;
+      color: #007bff;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .formAnuncio-container h2 {
+      margin-top: 40px;
+      color: #333;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 6px;
+    }
+
+    /* ====== FORMULÁRIO ====== */
+    .formAnuncio-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .formAnuncio-container input,
+    .formAnuncio-container textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #f9f9f9;
+      transition: all 0.2s ease;
+    }
+
+    .formAnuncio-container input:focus,
+    .formAnuncio-container textarea:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+      background: #fff;
+      outline: none;
+    }
+
+    .formAnuncio-container textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* ====== BOTÕES ====== */
+    .formAnuncio-container button {
+      background: linear-gradient(90deg, #007bff, #0056b3);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 17px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+
+    .formAnuncio-container button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+    }
+
+    /* ====== LISTA DE ANÚNCIOS ====== */
+    .anuncio {
+      background: #f7f7f7;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: 0.2s ease;
+    }
+
+    .anuncio:hover {
+      transform: scale(1.01);
+    }
+
+    .anuncio h3 {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .anuncio button {
+      margin-right: 10px;
+      margin-top: 10px;
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .anuncio button.excluir {
+      background: #e74c3c;
+    }
+
+    .anuncio button:hover {
+      opacity: 0.9;
+    }
+
+    /* ====== LINKS ====== */
+    .formAnuncio-container a {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .formAnuncio-container a:hover {
+      color: #0056b3;
+    }
+
+    /* ====== RESPONSIVIDADE ====== */
+    @media (max-width: 600px) {
+      .formAnuncio-container {
+        padding: 25px;
+        margin: 30px auto;
+      }
+    }
+    /* Botões com links dentro */
+.botao-link {
+  display: inline-block;
+  background-color: #007bff;
+  color: #fff !important;
+  padding: 12px 25px;
+  margin: 10px 0;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.botao-link:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* Botões que envolvem <a> */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+
+button a {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 500px) {
+  .botao-link {
+    width: 90%;
+    margin: 10px auto;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <br>    <br>  <br>
+    <div class="container" id="nav-container">
+      <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <a href="#" class="navbar-brand">
+          <img id="logo" src="../images/cafevagas.png" alt="Cafevagas">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-links"
+          aria-controls="navbar-links" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbar-links">
+          <div class="navbar-nav">
+            <div class="search-box">
+              <input class="search-txt" type="text" placeholder="Pesquisar">
+              <a class="search-btn" href="cadastro3.html">
+                <i class="fas fa-search"></i>
+              </a>
+            </div>
+            <a class="nav-item nav-link" href="#">Home</a>
+            <a class="nav-item nav-link" href="#">A agência</a>
+            <a class="nav-item nav-link" href="#">Contato</a>
+            <a href="cadastro3.html">
+              <img src="../images/avatar (1).png" alt="Login" class="login-icon">
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="formAnuncio-container">
+    <h1>Criar Anúncio</h1>
+    <form id="formAnuncio">
+      <input type="text" id="titulo" placeholder="Título do anúncio" required />
+      <input type="text" id="cnpj" placeholder="CNPJ" maxlength="18" required oninput="mascararCNPJ(this)" />
+      <textarea id="descricao" placeholder="Descrição do trabalho" required></textarea>
+      <input type="text" id="contato" placeholder="Contato" required oninput="mascararTelefone(this)" maxlength="15" />
+      <input type="text" id="valor" placeholder="Valor (R$)" required oninput="mascararValor(this)" />
+      <button type="submit">Salvar Anúncio</button>
+    </form>
+
+    <br><br>
+    <h2>Meus Anúncios</h2>
+    <div id="meusAnuncios"></div>
+    <br><br>
+  <a href="empregado.html" class="botao-link">Ver como empregado</a>
+<a href="verCandidatos.html" class="botao-link">Ver Candidatos</a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("formAnuncio");
+      const meusAnunciosContainer = document.getElementById("meusAnuncios");
+
+      function getAnuncios() {
+        return JSON.parse(localStorage.getItem("anuncios")) || [];
+      }
+
+      function salvarAnuncios(anuncios) {
+        localStorage.setItem("anuncios", JSON.stringify(anuncios));
+      }
+
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const titulo = document.getElementById("titulo").value.trim();
+          const descricao = document.getElementById("descricao").value.trim();
+          const contato = document.getElementById("contato").value.trim();
+          const valor = document.getElementById("valor").value.trim();
+
+          const novoAnuncio = {
+            id: Date.now(),
+            titulo,
+            descricao,
+            contato,
+            valor,
+            ativo: true
+          };
+
+          const anuncios = getAnuncios();
+          anuncios.push(novoAnuncio);
+          salvarAnuncios(anuncios);
+
+          form.reset();
+          alert("Anúncio criado com sucesso!");
+          exibirMeusAnuncios();
+        });
+      }
+
+      function exibirMeusAnuncios() {
+        meusAnunciosContainer.innerHTML = "";
+        const anuncios = getAnuncios();
+
+        if (anuncios.length === 0) {
+          meusAnunciosContainer.innerHTML = "<p>Nenhum anúncio criado ainda.</p>";
+          return;
+        }
+
+        anuncios.forEach(anuncio => {
+          const div = document.createElement("div");
+          div.className = "anuncio";
+          div.innerHTML = `
+            <h3>${anuncio.titulo}</h3>
+            <p>${anuncio.descricao}</p>
+            <p><strong>Contato:</strong> ${anuncio.contato}</p>
+            <p><strong>Valor:</strong> ${anuncio.valor}</p>
+            <p>Status: <strong>${anuncio.ativo ? "Ativo" : "Inativo"}</strong></p>
+            <button onclick="toggleAtivo(${anuncio.id})">
+              ${anuncio.ativo ? "Ocultar dos empregados" : "Ativar anúncio"}
+            </button>
+            <button class="excluir" onclick="excluirAnuncio(${anuncio.id})">Excluir</button>
+          `;
+          meusAnunciosContainer.appendChild(div);
+        });
+      }
+
+      window.toggleAtivo = function (id) {
+        const anuncios = getAnuncios();
+        const index = anuncios.findIndex(a => a.id === id);
+        if (index !== -1) {
+          anuncios[index].ativo = !anuncios[index].ativo;
+          salvarAnuncios(anuncios);
+          exibirMeusAnuncios();
+        }
+      };
+
+      window.excluirAnuncio = function (id) {
+        if (confirm("Tem certeza que deseja excluir este anúncio?")) {
+          let anuncios = getAnuncios();
+          anuncios = anuncios.filter(a => a.id !== id);
+          salvarAnuncios(anuncios);
+          exibirMeusAnuncios();
+        }
+      };
+
+      exibirMeusAnuncios();
+    });
+
+    /* ======= MÁSCARAS ======= */
+    function mascararCNPJ(campo) {
+      let cnpj = campo.value.replace(/\D/g, "");
+      if (cnpj.length > 14) cnpj = cnpj.slice(0, 14);
+
+      if (cnpj.length > 12) {
+        cnpj = cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2}).*/, "$1.$2.$3/$4-$5");
+      } else if (cnpj.length > 8) {
+        cnpj = cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{0,4}).*/, "$1.$2.$3/$4");
+      } else if (cnpj.length > 5) {
+        cnpj = cnpj.replace(/^(\d{2})(\d{3})(\d{0,3}).*/, "$1.$2.$3");
+      } else if (cnpj.length > 2) {
+        cnpj = cnpj.replace(/^(\d{2})(\d{0,3}).*/, "$1.$2");
+      }
+
+      campo.value = cnpj;
+    }
+
+    function mascararTelefone(input) {
+      let valor = input.value.replace(/\D/g, "");
+      if (valor.length > 11) valor = valor.slice(0, 11);
+
+      if (valor.length > 10) {
+        valor = valor.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
+      } else if (valor.length > 6) {
+        valor = valor.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, "($1) $2-$3");
+      } else if (valor.length > 2) {
+        valor = valor.replace(/^(\d{2})(\d{0,5}).*/, "($1) $2");
+      } else {
+        valor = valor.replace(/^(\d*)/, "($1");
+      }
+
+      input.value = valor;
+    }
+
+    function mascararValor(input) {
+      let valor = input.value.replace(/\D/g, "");
+      valor = (Number(valor) / 100).toFixed(2) + "";
+      valor = valor.replace(".", ",");
+      valor = valor.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      input.value = "R$ " + valor;
+    }
+  </script>
+
+  <br><br><br>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="footer-col">
+          <h4>Sobre a Cafevagas</h4>
+          <ul>
+            <li><a href="#about-area">Sobre nós</a></li>
+            <li><a href="#services-area">Missão e valores</a></li>
+            <li><a href="#team-area">Quem somos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ajuda</h4>
+          <ul>
+            <li><a href="#contact-area">Perguntas frequentes (FAQ)</a></li>
+            <li><a href="#contact-area">Fale conosco</a></li>
+            <li><a href="#contact-area">Segurança e Privacidade</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="cadastro3.html">Fazer Login</a></li>
+            <li><a href="cadastro3.html">Buscar Vagas</a></li>
+            <li><a href="cadastro3.html">Criar Vagas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Siga-nos</h4>
+          <div class="social-links">
+            <a href="https://www.facebook.com/login"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/login"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/accounts/login/"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/login"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

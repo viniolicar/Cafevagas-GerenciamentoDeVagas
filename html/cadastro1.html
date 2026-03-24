@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="../css/login.css" />
+    <title>Cadastro Empregado</title>
+</head>
+<body>
+    <div class="container" id="container">
+        <!-- FORMULÁRIO -->
+        <div class="form-container sign-in">
+            <form id="formCadastro" action="../php/cadastrar_usuario_pf.php" method="POST">
+
+
+                <h1>Cadastre-se</h1>    
+                <span>Insira suas informações</span>
+
+                <input type="text" name="nome" placeholder="Nome Completo" required />
+                 <input type="text" name="cpf" id="cpf" placeholder="CPF (000.000.000-00)" maxlength="14" required />
+                <input type="date" name="datanascimento" required />
+                <input type="email" name="email" placeholder="Email" required />
+                <input type="password" name="senha" placeholder="Senha" required />
+
+                <a href="#">Esqueceu a sua senha?</a>
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+
+        <!-- PAINEL LATERAL -->
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Bem-vindo de volta!</h1>
+                    <p>Insira seus dados pessoais para usar todos os recursos do site</p>
+                    <button class="hidden" id="login">Entrar</button>
+                </div>
+
+                <div class="toggle-panel toggle-right">
+                    <img src="../images/menina.png" alt="menina" class="menina-icon">
+                    <a href="login.html">
+                        <img src="../images/arrow-left.png" alt="Voltar" class="Voltar-icon">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REDIRECIONAMENTO COM JAVASCRIPT -->
+
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

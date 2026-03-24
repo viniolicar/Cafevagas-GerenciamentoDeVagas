@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/cadastro.css" />
+  <title>Login</title>
+</head>
+<body>
+  <div class="container" id="container">
+    
+    <!-- FORMULÁRIO DE LOGIN -->
+    <div class="form-container sign-in">
+      <form id="formLogin">
+        <h1>Bem-vindo de volta!</h1>
+        <span>Insira seu email e senha para acessar sua conta</span>
+
+        <!-- Campos de email e senha -->
+        <input type="email" name="email" id="email" placeholder="Email" required />
+        <input type="password" name="senha" id="senha" placeholder="Senha" required />
+
+        <!-- Botão para login -->
+        <button type="submit">Entrar</button>
+
+        <!-- Link para cadastro (ficará abaixo do botão) -->
+        <div class="link-cadastro">
+          <span>Não tem uma conta?</span> <a href="login.html">Cadastre-se</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- PAINEL LATERAL -->
+    <div class="toggle-container">
+      <div class="toggle">
+        <div class="toggle-panel toggle-left">
+          <h1>Não tem uma conta?</h1>
+          <p>Crie uma conta para acessar todos os recursos</p>
+          <button class="hidden" id="cadastrar">Cadastrar-se</button> 
+          <a href="login.html"></a>
+        </div>
+
+        <div class="toggle-panel toggle-right">
+          <img src="../images/menino1.png" alt="menino" class="menina-icon" />
+          <a href="../index.html">
+            <img src="../images/arrow-left.png" alt="Voltar" class="Voltar-icon" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- Fim da container -->
+
+  <!-- REDIRECIONAMENTO -->
+  <script>
+   document.getElementById('formLogin').addEventListener('submit', function(event) {
+  event.preventDefault(); // Impede o envio tradicional do formulário
+
+  const email = document.getElementById('email').value;
+  const senha = document.getElementById('senha').value;
+
+  fetch('../php/login.php', {
+
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: `email=${encodeURIComponent(email)}&senha=${encodeURIComponent(senha)}`
+  })
+  .then(response => {
+    // Verifica se a resposta está ok
+    if (!response.ok) {
+      throw new Error('Erro na resposta do servidor');
+    }
+    return response.json(); // <- aqui é onde você transforma a resposta em JSON
+  })
+  .then(data => {
+    if (data.sucesso) {
+      alert('Login realizado com sucesso!');
+      if (data.tipo === 'pf') {
+        window.location.href = 'empregado.html';
+      } else if (data.tipo === 'pj') {
+        window.location.href = 'empregador.html';
+      }
+    } else {
+      alert(data.mensagem || 'Erro desconhecido no login');
+    }
+  })
+  .catch(error => {
+    console.error('Erro:', error);
+    alert('Ocorreu um erro ao tentar fazer login.');
+  });
+});
+
+  </script>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
